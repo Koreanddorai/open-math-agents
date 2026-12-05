@@ -1,9 +1,8 @@
 import OMAReductions.R_Erdos101_erdos_101_R37_H2_R1_H2_R1
 import Mathlib
-namespace OMAProof98713H1
 open EuclideanGeometry
 open scoped Classical
-theorem main : OMA.R_Erdos101_erdos_101_R37_H2_R1_H2_R1.H1 := by
+theorem OMA.solution : OMA.R_Erdos101_erdos_101_R37_H2_R1_H2_R1.H1 := by
   intro α n S w hα hn hS hw hsum
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hsplit := Finset.sum_filter_add_sum_filter_not S
@@ -26,7 +25,3 @@ theorem main : OMA.R_Erdos101_erdos_101_R37_H2_R1_H2_R1.H1 := by
       ((S.filter (fun x => (α / 2) * (n : ℝ) ≤ (w x : ℝ))).card : ℝ) * n := by
     linarith
   exact le_of_mul_le_mul_right h5 hn'
-
-end OMAProof98713H1
-
-theorem OMA.solution : OMA.R_Erdos101_erdos_101_R37_H2_R1_H2_R1.H1 := OMAProof98713H1.main
