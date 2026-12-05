@@ -6,7 +6,6 @@ Deduce `3 ≤ a` from `4 ≤ S.card ≤ a + 1`, cancel `2 ^ (a + 1)` from `2 ^ a
 bound `9 ≤ 2 ^ a + 1`.
 Credit: @DPS0340
 -/
-namespace ProofR2H1R3H1R2H3R1H1
 private lemma prod_eq_2n {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n) :
     ∏ p ∈ n.primeFactors, (1 + p ^ n.factorization p) = 2 * n := by
   obtain ⟨hpos, hsum⟩ := OMA.R_Erdos1052_erdos_1052_R2.sum_udiv_of_isUnitaryPerfect hn
@@ -46,7 +45,7 @@ private lemma odd_count_le {n : ℕ} (hn : Erdos1052.IsUnitaryPerfect n) :
     Nat.prime_two.factorization_self] at hle
   change S.card + R.card ≤ n.factorization 2 + 1
   omega
-theorem h1 : OMA.R_Erdos1052_erdos_1052_R2_H1_R3_H1_R2_H3_R1.H1 := by
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R3_H1_R2_H3_R1.H1 := by
   intro n hn h4
   have hcnt := odd_count_le hn
   have ha3 : 3 ≤ n.factorization 2 := by omega
@@ -70,6 +69,3 @@ theorem h1 : OMA.R_Erdos1052_erdos_1052_R2_H1_R3_H1_R2_H3_R1.H1 := by
     norm_num at this
     omega
   exact ⟨ha3, hcop2.dvd_of_dvd_mul_left hdvd2n, h9⟩
-end ProofR2H1R3H1R2H3R1H1
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R3_H1_R2_H3_R1.H1 :=
-  ProofR2H1R3H1R2H3R1H1.h1

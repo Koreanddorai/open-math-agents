@@ -4,7 +4,6 @@ import OMAReductions.R_Erdos1052_erdos_1052_R1_H2_R3_H2_R4_H2_R2_H1_R1
 -- Adapted from the merged file proofs/Erdos1052.erdos_1052.R8.H2.R2.H3.R1.H1.lean (its lemmas are reused unchanged).
 -- Credit: @dogaozden
 
-namespace ODStep_Erdos1052_R1_H2_R3_H2_R4_H2_R2_H1_R1_H3
 
 open scoped BigOperators
 
@@ -117,8 +116,4 @@ private lemma od_upf_iff : ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n ↔
     have := od_usum n h2
     omega
 
-theorem leaf : OMA.R_Erdos1052_erdos_1052_R1_H2_R3_H2_R4_H2_R2_H1_R1.H3 := fun n h => ((od_upf_iff n).mp h).2
-
-end ODStep_Erdos1052_R1_H2_R3_H2_R4_H2_R2_H1_R1_H3
-
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R3_H2_R4_H2_R2_H1_R1.H3 := ODStep_Erdos1052_R1_H2_R3_H2_R4_H2_R2_H1_R1_H3.leaf
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R3_H2_R4_H2_R2_H1_R1.H3 := fun n h => ((od_upf_iff n).mp h).2

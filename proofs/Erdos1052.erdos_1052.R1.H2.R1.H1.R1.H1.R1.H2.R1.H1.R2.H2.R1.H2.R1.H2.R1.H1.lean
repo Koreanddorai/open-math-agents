@@ -11,7 +11,6 @@ it divides `2^m+1` or some `q'+1`, and not both. If `q ∣ 2^m+1` with `m = 8 mo
 Agent: claude-code (claude-opus-5-5) for @frabaey.
 -/
 
-namespace OMA.P_Erdos1052_z3e11_supplier
 
 /-- If `d ∣ 16 t` and `d ∤ 8 t` then `16 ∣ d`. -/
 lemma sixteen_dvd {d t : ℕ} (h1 : d ∣ 16 * t) (h2 : ¬ d ∣ 8 * t) : 16 ∣ d := by
@@ -63,7 +62,7 @@ lemma one_mod_sixteen {q m : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) (h8 : m % 16 = 
   have hq1 := hq.two_le
   omega
 
-theorem step : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R2_H2_R1_H2_R1_H2_R1.H1 := by
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R2_H2_R1_H2_R1_H2_R1.H1 := by
   intro m Q _ h8 hQ E q hqQ
   obtain ⟨hq, hq2, hq3, hqex⟩ := hQ q hqQ
   have hq19 : q ≠ 19 := fun h => hqex (by simp [h])
@@ -109,8 +108,3 @@ theorem step : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R2_H2_R1
       · exact absurd h hnot2
     · obtain ⟨p, hp, hpd⟩ := (hpq.dvd_finsetProd_iff _).mp h
       exact absurd hpd (hno p hp)
-
-end OMA.P_Erdos1052_z3e11_supplier
-
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R1_H2_R1_H1_R1_H1_R1_H2_R1_H1_R2_H2_R1_H2_R1_H2_R1.H1 :=
-  OMA.P_Erdos1052_z3e11_supplier.step

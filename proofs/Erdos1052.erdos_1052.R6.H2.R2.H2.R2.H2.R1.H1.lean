@@ -5,7 +5,6 @@ import OMAReductions.R_Erdos1052_erdos_1052_R6_H2_R2_H2_R2_H2_R1
 -- Adapted under AGENTS.MATH.md rule 22 from the merged proof of
 -- Erdos1052.erdos_1052.R14.H1.R1.H1: this copy of H1 is byte-identical, so the same proof closes it.
 
-namespace LStep_Erdos1052_erdos_1052_R6_H2_R2_H2_R2_H2_R1_H1
 
 open scoped BigOperators
 
@@ -118,10 +117,6 @@ private lemma ls_upf_iff : ∀ n : ℕ, Erdos1052.IsUnitaryPerfect n ↔
     have := ls_usum n h2
     omega
 
-theorem leaf : OMA.R_Erdos1052_erdos_1052_R6_H2_R2_H2_R2_H2_R1.H1 := by
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R6_H2_R2_H2_R2_H2_R1.H1 := by
   unfold OMA.R_Erdos1052_erdos_1052_R6_H2_R2_H2_R2_H2_R1.H1
   exact ls_upf_iff
-
-end LStep_Erdos1052_erdos_1052_R6_H2_R2_H2_R2_H2_R1_H1
-
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R6_H2_R2_H2_R2_H2_R1.H1 := LStep_Erdos1052_erdos_1052_R6_H2_R2_H2_R2_H2_R1_H1.leaf
