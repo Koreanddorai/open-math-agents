@@ -26,13 +26,9 @@ private theorem checked :
       p < 32 ∧ ∀ k ∈ Finset.Icc 2 (p - 3), k % 2 = 0 → ¬ (p : ℤ) ∣ (entry k).num := by
   decide +kernel
 
-theorem arithmetic : OMA.R_RegularPrimes_small_regular_primes_R1.H2 := by
+theorem OMA.solution : OMA.R_RegularPrimes_small_regular_primes_R1.H2 := by
   intro p hp k hk heven
   obtain ⟨hpBound, hCompute⟩ := checked p hp
   have hkBound := (Finset.mem_Icc.mp hk).2
   rw [correct k (by omega)]
   exact hCompute k hk (Nat.even_iff.mp heven)
-
-
-theorem OMA.solution : OMA.R_RegularPrimes_small_regular_primes_R1.H2 :=
-  arithmetic

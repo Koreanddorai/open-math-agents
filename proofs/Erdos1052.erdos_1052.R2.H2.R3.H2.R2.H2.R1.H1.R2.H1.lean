@@ -3,12 +3,11 @@ import OMAReductions.R_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2
 -- Step Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R1.H1.R2.H1: hypothesis H1 of reduction Erdos1052.erdos_1052.R2.H2.R3.H2.R2.H2.R1.H1.R2
 -- Credit: @dogaozden
 
-namespace ODStep_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2_H1
 
 open EuclideanGeometry 
 open scoped BigOperators Classical
 
-theorem leaf : OMA.R_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2.H1 := by
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2.H1 := by
   unfold OMA.R_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2.H1
   intro p e hp hp2 hcase
   have hodd : p % 2 = 1 := (hp.eq_two_or_odd).resolve_left hp2
@@ -29,7 +28,3 @@ theorem leaf : OMA.R_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2.H1 := by
     norm_num at hm
     omega
   omega
-
-end ODStep_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2_H1
-
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2.H1 := ODStep_Erdos1052_erdos_1052_R2_H2_R3_H2_R2_H2_R1_H1_R2_H1.leaf

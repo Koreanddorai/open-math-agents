@@ -11,7 +11,6 @@ C(k+1) is D(k), then letter k+2 of C(k+1) is letter k+1 of D(k) and the last let
 the tail of C(k+2) is D(k+1). Then A270643(n+1) = letter n+1 of C(n+1) = letter n of D(n) = a(n).
 -/
 
-namespace OMA.P270647
 
 open OMA.S_oeis_a270647
 
@@ -43,7 +42,7 @@ lemma key (k : ℕ) : (build [1, 2, 2, 1] (k + 1)).tail = build [2, 2, 1, 2] k :
     rw [build_succ [1, 2, 2, 1] (k + 1), build_succ [2, 2, 1, 2] k, hxt, hys, ih]
     simp
 
-theorem sol : type_of% @OMA.S_oeis_a270647.main := by
+theorem OMA.solution : type_of% @OMA.S_oeis_a270647.main := by
   intro n hn
   obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
   have hlen : 4 ≤ (build [2, 2, 1, 2] (m + 1)).length := length_build [2, 2, 1, 2] (m + 1)
@@ -60,8 +59,3 @@ theorem sol : type_of% @OMA.S_oeis_a270647.main := by
   unfold a A270643
   rw [hxt, ← h2]
   simp
-
-end OMA.P270647
-
-theorem OMA.solution : type_of% @OMA.S_oeis_a270647.main := OMA.P270647.sol
-

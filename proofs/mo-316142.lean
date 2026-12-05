@@ -2,7 +2,6 @@ import OMAStatements.S_mo_316142
 
 open scoped BigOperators
 
-namespace OMA.RestrictedWeightedSum
 
 private def A : Finset (ZMod 5) := {0, 1, 2}
 
@@ -18,7 +17,7 @@ private theorem omitted : (3 : ZMod 5) ∉ sums := by
   apply finite_check (a 0) (a 1) (hm 0) (hm 1) hne
   simpa [Fin.sum_univ_two, one_add_one_eq_two] using hs.symm
 
-theorem result : ¬ (type_of% @OMA.S_mo_316142.main) := by
+theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_316142.main) := by
   intro h
   let : Fact (Nat.Prime 5) := ⟨by decide⟩
   have hchar : ringChar (ZMod 5) = 5 := ZMod.ringChar_zmod_n 5
@@ -33,7 +32,3 @@ theorem result : ¬ (type_of% @OMA.S_mo_316142.main) := by
     exact omitted (hfull.symm ▸ Set.mem_univ (3 : ZMod 5)))
   rw [Nat.card_zmod] at upper
   exact (not_lt_of_ge lower) upper
-
-end OMA.RestrictedWeightedSum
-
-theorem OMA.disproof : ¬ (type_of% @OMA.S_mo_316142.main) := OMA.RestrictedWeightedSum.result
