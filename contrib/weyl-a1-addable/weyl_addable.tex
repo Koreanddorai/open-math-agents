@@ -1,0 +1,221 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\K}{K}
+\newcommand{\Add}{\operatorname{Add}}
+
+\title{The first Weyl algebra in characteristic zero is addable}
+\author{[Author name]}
+\date{December 2026}
+
+\begin{abstract}
+A map $f\colon R\to S$ between unital rings is a \emph{brachymorphism} if
+$f(ab)=f(a)f(b)$ and $f(1+a)=1+f(a)$ for all $a,b\in R$; $R$ is \emph{addable} if every
+brachymorphism out of $R$ is additive. Wehrung (arXiv:2405.08364) proved that the first Weyl
+algebra $A_1(\K)$ is addable when $\K$ has positive characteristic and asked about
+characteristic $0$, singling out the pair $(x^2,y)$ in $A_1(\mathbb{Q})$. We prove that $A_1(\K)$
+is addable for every field $\K$ of characteristic $0$; more generally, every $\K$-algebra generated
+by two elements $x,y$ with $xy=1+yx$ is addable. The complete proof has been formally verified in
+Lean~4 with Mathlib.
+\end{abstract}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Following Wehrung~\cite{W}, call $f\colon R\to S$ (unital rings, not necessarily commutative) a
+\emph{brachymorphism} if $f(ab)=f(a)f(b)$ and $f(1+a)=1+f(a)$ for all $a,b$. A pair $(a,b)$ of
+elements of $R$ is \emph{summable} if $f(a+b)=f(a)+f(b)$ for every brachymorphism $f$ with domain
+$R$; $a$ is \emph{addable} if $(a,z)$ is summable for all $z\in R$; $R$ is \emph{addable} if every
+element is. The general question, whether every ring is addable, is MathOverflow question 478169
+and remains open. Wehrung proved that $A_1(\K)=\K\langle x,y\rangle/(xy-yx-1)$ is addable when
+$\operatorname{char}\K>0$, and asked about characteristic~$0$; he recorded that it was not even
+known whether $(x^2,y)$ is summable in $A_1(\mathbb{Q})$.
+
+\begin{theorem}\label{thm:main}
+Let $\K$ be a field of characteristic $0$ and let $R$ be a $\K$-algebra generated (as a
+$\K$-algebra) by elements $x,y$ with $xy=1+yx$. Then $R$ is addable. In particular the first Weyl
+algebra $A_1(\K)$ is addable, and together with Wehrung's theorem, $A_1(\K)$ is addable for every
+field $\K$.
+\end{theorem}
+
+\subsection*{Formal verification}
+The whole argument below has been formalized in Lean~4/Mathlib (file \texttt{WeylAddable.lean},
+about 1500 lines; theorem \texttt{Brachy.weylA1\_addable} for $A_1(\K)$ realised as a quotient of
+the free algebra, and \texttt{Brachy.Weyl.weyl\_addable} for the general statement). It uses no
+\texttt{sorry}, and \texttt{\#print axioms} reports only the standard axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). A separate file
+\texttt{WeylSquare.lean} proves the summability of $(x^2,y)$ directly, in any ring with
+$xy=1+yx$.
+
+\subsection*{Conventions}
+Throughout, $f\colon R\to S$ is a brachymorphism, $X=f(x)$, $Y=f(y)$. Elementary consequences:
+$f(0)=0$, $f(1)=1$, $f(-a)=-f(a)$, $f(a+n)=f(a)+n$ for $n\in\mathbb{Z}$, $f(a^n)=f(a)^n$.
+Since $\K$ is central in $R$ and $f$ is multiplicative, $f(c)$ commutes with every $f(a)$
+for $c\in\K$. If $2$ (or $n\ge1$) is invertible in $R$, its image is invertible in $S$. For a
+polynomial $p\in\K[t]$ we write $p(y)$ for its image in $R$ and $p'$ for its derivative.
+
+\section{Generic ring lemmas}
+
+\begin{lemma}[Wehrung]\label{lem:comm}
+If $xyx=x^2y$ then $(x,y)$ is summable. In particular commuting elements are summable.
+\end{lemma}
+
+\begin{lemma}[six relations]\label{lem:six}
+In any ring, if $F_QG=UF_{W_0}+1$, $F_PG=UF_W+1$, $F_PF_{W_0}=F_QF_W-1$,
+$GF_{Q'}=F_{W_0}U+1$, $GF_{P'}=F_WU+1$ and $F_{W_0}F_{P'}=F_WF_{Q'}-1$, then
+$(F_Q-F_P+U)+(F_{Q'}-F_{P'}+U)=0$.
+\end{lemma}
+\begin{proof}
+With $E_1,\dots,E_6$ the differences of the six relations,
+$E_3U+F_PE_4-F_QE_5-E_2F_{Q'}+E_1F_{P'}+UE_6$ equals the left-hand side identically.
+\end{proof}
+
+\begin{lemma}[anti-commutation]\label{lem:anti}
+Let $W_0,g,F,Q,Q'\in R$ with $Fg=gF$, $Qg=FW_0+1$ and $gQ'=W_0F+1$, and put
+$\Delta=f(W_0+g)-f(W_0)-f(g)$. Then $f(Fg)\Delta+\Delta f(Fg)=0$.
+\end{lemma}
+\begin{proof}
+With $P=Q+F$, $P'=Q'+F$, $W=W_0+g$ the six relations of Lemma~\ref{lem:six} hold in $R$ and are
+preserved by $f$ (with $G=f(g)$, $U=f(F)$). Multiplying the conclusion of Lemma~\ref{lem:six} by
+$G$ on both sides gives $GU\Delta+\Delta UG=0$, and $UG=GU=f(Fg)$.
+\end{proof}
+
+\begin{lemma}\label{lem:bezout}
+Let $W_0,p\in R$, let $c_0,c_1$ be central, and suppose that for $i=0,1$ there are
+$F_0^{(i)},F_1^{(i)}$ satisfying the hypotheses of Lemma~\ref{lem:anti} with $g=p+c_i$, such that
+all the elements $F^{(i)}_\epsilon(p+c_i)$ commute pairwise and
+$D_0+D_1=1$ where $D_i=(F_1^{(i)}-F_0^{(i)})(p+c_i)$. If $2$ is invertible in $R$, then
+$(W_0,p)$ is summable.
+\end{lemma}
+\begin{proof}
+Central shifts do not change $\Delta$ (Lemma~\ref{lem:comm}). Subtracting the two
+anti-commutation laws for $F_0^{(i)}$ and $F_1^{(i)}$ (using additivity on commuting elements)
+gives $f(D_i)\Delta+\Delta f(D_i)=0$; adding over $i$ and using $f(D_0)+f(D_1)=1$ gives
+$2\Delta=0$.
+\end{proof}
+
+\section{Weyl pairs}
+
+From now on $x,y\in R$ satisfy $xy=1+yx$, and $R$ is a $\K$-algebra with
+$\operatorname{char}\K=0$.
+
+\begin{lemma}[push]\label{lem:push}
+For $p\in\K[t]$: $p(y)\,x=x\,p(y)-p'(y)$.
+\end{lemma}
+
+\begin{lemma}[congruences]\label{lem:cong}
+For $g,h\in\K[t]$ and $j,r\ge0$, writing $(n)_j=n(n-1)\cdots(n-j+1)$,
+\begin{align*}
+g^{j+r}h\,x^j &\equiv (-1)^j (j+r)_j\, g^r g'^j h \pmod{R\,g^{r+1}},\\
+x^j\,g^{j+r}h &\equiv (j+r)_j\, g^r g'^j h \pmod{g^{r+1}R}
+\end{align*}
+(all polynomials evaluated at $y$).
+\end{lemma}
+\begin{proof}
+Induction on $j$, using Lemma~\ref{lem:push} and
+$(g^{j+r+1}h)'=g^{j+r}\big((j+r+1)g'h+gh'\big)$.
+\end{proof}
+
+\begin{lemma}[Lemma 11.2]\label{lem:112}
+Let $W_0=\sum_{j=0}^m x^ja_j(y)$ with $m$ even and $a_m\neq0$. Then $(W_0,P(y))$ is summable
+for every $P\in\K[t]$.
+\end{lemma}
+\begin{proof}
+If $P'=0$, $P$ is constant, hence central. Otherwise $H=m!\,P'^m a_m\neq0$. If
+$P+c$ and $H$ have a common irreducible factor $q$, then $q$ determines $c$ (two such $c$ would
+make $q$ divide a nonzero constant), so all but finitely many $c\in\K$ give $\gcd(P+c,H)=1$; pick
+two distinct such $c_0,c_1$. For $g=P+c$ choose $u$ with $m!\,u\,g'^m a_m\equiv-1\pmod g$, and
+put $F=u g^m$. By Lemma~\ref{lem:cong}, all terms of $FW_0$ and $W_0F$ with $j<m$ are divisible by
+$g$ on the relevant side, while the $j=m$ terms are $\equiv(-1)^m m!\,ug'^ma_m$ and
+$\equiv m!\,ug'^ma_m$; since $m$ is even both are $\equiv-1$. Hence $FW_0+1=Qg$ and
+$W_0F+1=gQ'$. The same holds for $u+vg$ in place of $u$. Choosing $v_0,v_1$ with
+$v_0g_0^{m+2}+v_1g_1^{m+2}=1$ (possible since $g_0-g_1$ is a nonzero constant) and applying
+Lemma~\ref{lem:bezout} gives the claim.
+\end{proof}
+
+\begin{lemma}[Theorem 1]\label{lem:thm1}
+For every $n\ge0$ and $c\in\K$, $(c\,x^n,y)$ is summable. Consequently $(q(x),y)$ is summable for
+every $q\in\K[t]$, and also $(q(x),\gamma y)$ for $\gamma\in\K$.
+\end{lemma}
+\begin{proof}
+Strong induction on $n$, for all Weyl pairs simultaneously ($y$ may be replaced by
+$y+r(x)$). Let $z=cx^n+y$ and $\Delta=f(z)-f(cx^n)-Y$. The identities $(xy+n)x^n=x^{n+1}y$ and
+$(xy+n)z=(xz+n)y$ in $R$ give $n\Delta+X(Y\Delta-\Delta Y)=0$. The pair $(x+1,y)$ is again a Weyl
+pair; expanding $c(x+1)^n=cx^n+r(x)$ with $\deg r<n$ and peeling $r$ by the induction hypothesis
+shows that its defect is the same $\Delta$, so $n\Delta+(X+1)(Y\Delta-\Delta Y)=0$. Subtracting,
+$Y\Delta=\Delta Y$, hence $n\Delta=0$ and $\Delta=0$. For $\gamma\ne0$ use the Weyl pair
+$(\gamma^{-1}x,\gamma y)$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+Every element of $R$ can be written as $\sum_j x^ja_j(y)$, and also as $\sum_i y^ib_i(x)$ (the
+span of such expressions is a subalgebra containing the generators, by Lemma~\ref{lem:push}). We
+work with \emph{leading terms}: say $W$ has leading term $x^d t(y)$ if
+$W-x^dt(y)$ lies in the span of $\{x^jp(y):j<d\}$. Only existence of representations is used,
+never uniqueness.
+
+\begin{proposition}\label{prop:y}
+$y$ is addable: $f(W+y)=f(W)+Y$ for all $W\in R$.
+\end{proposition}
+\begin{proof}
+Write $W=\sum_{i\le n} y^ib_i(x)$ with $b_n\ne0$ (if $W=0$ there is nothing to show), i.e.\ $W$
+has leading term $y^nb_n(x)$ for the Weyl pair $(y,-x)$.
+
+\emph{$n=0$.} $W$ is a polynomial in $x$: Lemma~\ref{lem:thm1}.
+
+\emph{$n\ge2$ even.} Write $W=\sum_{j<M}x^ja_j(y)$ and let $e=2M+2$. By Lemma~\ref{lem:112} for
+the pair $(y,-x)$: $f(W+x^e)=f(W)+f(x^e)$ and $f(W+y+x^e)=f(W+y)+f(x^e)$ (adding $y$ does not change
+the leading term since $n\ge2$). By Lemma~\ref{lem:112} for $(x,y)$, since $W+x^e$ has leading term
+$x^e$: $f(W+x^e+y)=f(W+x^e)+Y$. Comparing gives $f(W+y)=f(W)+Y$.
+
+\emph{$n$ odd.} Put $T(t)=b_n(t)$ and choose $k\ge2$ larger than every $\deg b_i$ ($i<n$) with
+$k\equiv\deg T\pmod2$. For $\varepsilon\in\{\pm1\}$, $y_\varepsilon=y-\varepsilon x^k$ is a Weyl
+partner of $x$, and a leading-term computation (using $\deg b_i<k$) shows that, for the pair
+$(x,y_\varepsilon)$, $W$ has leading term $\varepsilon^n\operatorname{lc}(T)\,x^{nk+\deg T}$, of
+\emph{even} degree. Lemma~\ref{lem:112} for $(x,y_{-1})$ and Lemma~\ref{lem:thm1} give
+$f(W+y+x^k)=f(W)+Y+f(x^k)$. If $n\ge3$ or $\deg T\ge1$, then $y+x^k$ has lower degree than
+$nk+\deg T$, so Lemma~\ref{lem:112} for $(x,y_{1})$ applied to $W+y+x^k$ gives
+$f(W+2y)=f(W)+2Y$. The same holds for $2W$ (same degrees), so
+$2f(W+y)=f(2W+2y)=2f(W)+2Y$ and $f(W+y)=f(W)+Y$. In the remaining case $n=1$, $\deg T=0$,
+$W=\tau y+q(x)$, and Lemma~\ref{lem:thm1} applies directly.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $c\in\K$, $k\ge0$, the pair $(x,y+cx^k)$ again satisfies the hypotheses, so
+$y+cx^k$ is addable by Proposition~\ref{prop:y}. Addable elements form an additive subgroup, so
+$cx^k=(y+cx^k)-y$ is addable, hence every $q(x)$ is. Writing elements as $\sum_i y^iB_i$ with
+$B_i\in\K[x]$ addable, induction gives $f(\sum_iy^iB_i)=\sum_iY^if(B_i)$, and additivity follows
+by adding coefficientwise.
+\end{proof}
+
+\begin{remark}
+Characteristic $0$ is used for: invertibility of $2$ and of $n$ (Lemma~\ref{lem:bezout},
+Lemma~\ref{lem:thm1}), $m!\ne0$ and $P'\ne0$ for non-constant $P$ (Lemma~\ref{lem:112}), and
+infinitude of $\K$. The general question MO~478169 (is every ring addable?) is not settled by
+this result.
+\end{remark}
+
+\subsection*{Acknowledgement and disclosure}
+The proof was found, checked and formalized with substantial assistance from AI systems
+(several coding/maths agents); every step has been machine-checked in Lean~4/Mathlib.
+
+\begin{thebibliography}{9}
+\bibitem{W} F.~Wehrung, \emph{Is addition definable from multiplication and successor?},
+arXiv:2405.08364.
+\bibitem{MO} MathOverflow question 478169.
+\end{thebibliography}
+
+\end{document}
