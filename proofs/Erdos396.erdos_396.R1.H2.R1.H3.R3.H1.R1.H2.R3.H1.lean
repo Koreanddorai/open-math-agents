@@ -4,7 +4,6 @@ import Mathlib
 open Finset
 open scoped Classical
 
-namespace OMAA6deDigitsAP
 
 theorem carry (p m s : ℕ) (hr : p ≤ 2 * (m / p ^ s % p)) : p ^ (s + 1) ≤ 2 * (m % p ^ (s + 1)) := by
   rw [Nat.mod_pow_succ, pow_succ]
@@ -61,11 +60,7 @@ theorem transfer (P : ℕ → Prop) [DecidablePred P] (Q r d M : ℕ) (hQ : 0 < 
       _ ≤ (Q + r) * (d * G') := Nat.mul_le_mul_left _ h2
       _ = (Q + r) * d * G' := by ring
 
-theorem main : OMA.R_Erdos396_erdos_396_R1_H2_R1_H3_R3_H1_R1_H2_R3.H1 := by
+theorem OMA.solution : OMA.R_Erdos396_erdos_396_R1_H2_R1_H3_R3_H1_R1_H2_R3.H1 := by
   refine ⟨part1, ?_⟩
   intro k Q r d M hQ _ h
   exact transfer _ Q r d M hQ h
-
-end OMAA6deDigitsAP
-
-theorem OMA.solution : OMA.R_Erdos396_erdos_396_R1_H2_R1_H3_R3_H1_R1_H2_R3.H1 := OMAA6deDigitsAP.main

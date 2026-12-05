@@ -1,6 +1,5 @@
 import OMAReductions.R_Erdos101_erdos_101_R1_H2_R2_H2_R3_H1_R1_H3_R3
 import Mathlib
-namespace OMAProof84103H1
 open EuclideanGeometry
 open scoped Classical
 lemma l4_four {S : Finset ℝ²} {L : AffineSubspace ℝ ℝ²}
@@ -24,7 +23,7 @@ lemma line_eq_of_two {L : AffineSubspace ℝ ℝ²} {S : Finset ℝ²}
   exact affineSpan_pair_eq_of_mem_of_mem_of_ne (by rw [he]; exact hp) (by rw [he]; exact hq) hpq
 
 
-theorem main : OMA.R_Erdos101_erdos_101_R1_H2_R2_H2_R3_H1_R1_H3_R3.H1 := by
+theorem OMA.solution : OMA.R_Erdos101_erdos_101_R1_H2_R2_H2_R3_H1_R1_H3_R3.H1 := by
   intro S _ A hA p hp
   set F := A.filter (fun L => p ∈ L) with hF
   have hcard : ∀ L ∈ F, ((S.filter (fun x => x ∈ L)).erase p).card = 3 := by
@@ -53,7 +52,3 @@ theorem main : OMA.R_Erdos101_erdos_101_R1_H2_R2_H2_R3_H1_R1_H3_R3.H1 := by
   rw [Finset.card_erase_of_mem hp, h3] at h4
   have : 1 ≤ S.card := Finset.card_pos.mpr ⟨p, hp⟩
   omega
-
-end OMAProof84103H1
-
-theorem OMA.solution : OMA.R_Erdos101_erdos_101_R1_H2_R2_H2_R3_H1_R1_H3_R3.H1 := OMAProof84103H1.main
