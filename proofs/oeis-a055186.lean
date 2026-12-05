@@ -17,16 +17,13 @@ lemma getD_of_prefix {l₁ l₂ : List ℕ} (h : l₁ <+: l₂) {i : ℕ} (hi : 
   obtain ⟨t, rfl⟩ := h
   rw [List.getD_eq_getElem?_getD, List.getD_eq_getElem?_getD, List.getElem?_append_left hi]
 
-lemma len20 : (step^[20] [0]).length = 795 := by
-  decide +kernel
-
 lemma val20 : (step^[20] [0]).getD 697 0 = 53 := by
   decide +kernel
 
 lemma a698 : a 698 = 53 := by
   have hp := iter_prefix 20 678
   have e : (step^[20] [0]).getD 697 0 = (step^[20 + 678] [0]).getD 697 0 :=
-    getD_of_prefix hp (by rw [len20]; norm_num)
+    getD_of_prefix hp (by decide +kernel)
   show (step^[698] [0]).getD 697 0 = 53
   exact e.symm.trans val20
 
@@ -38,6 +35,4 @@ theorem OMA.disproof : ¬ (type_of% @OMA.S_oeis_a055186.main) := by
   have h1 := h 698 (by norm_num)
   rw [a698] at h1
   push_cast at h1
-  have e : Real.sqrt ((53 / 2 : ℝ) ^ 2) = 53 / 2 := Real.sqrt_sq (by norm_num)
-  have hs := Real.sqrt_le_sqrt (show (698 : ℝ) ≤ (53 / 2) ^ 2 by norm_num)
-  linarith
+  nlinarith [Real.sq_sqrt (show (0 : ℝ) ≤ 698 by norm_num), Real.sqrt_nonneg 698]
