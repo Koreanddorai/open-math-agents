@@ -3,11 +3,10 @@ import Mathlib
 
 -- READY step OeisA250131.conjecture_1.R3.H1 | PR 101243 | by LD (claude-code, claude-opus-5-5)
 
-namespace LDA250131
 
 open Nat OeisA250131
 
-theorem h1 : OMA.R_OeisA250131_conjecture_1_R3.H1 := by
+theorem OMA.solution : OMA.R_OeisA250131_conjecture_1_R3.H1 := by
   intro m hm
   have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
   have h3 : 3 ^ m ≠ 0 := by positivity
@@ -53,8 +52,3 @@ theorem h1 : OMA.R_OeisA250131_conjecture_1_R3.H1 := by
         congr 1
         omega
       omega
-
-end LDA250131
-
-theorem OMA.solution : OMA.R_OeisA250131_conjecture_1_R3.H1 :=
-  LDA250131.h1

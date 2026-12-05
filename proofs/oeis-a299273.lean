@@ -1,7 +1,6 @@
 import OMAStatements.S_oeis_a299273
 import Mathlib
 
-namespace OMA.A299273proof
 
 open OMA.S_oeis_a299273 PowerSeries
 
@@ -27,7 +26,7 @@ lemma gf : mk a * ((1 - X) ^ 4 * (1 + X + X ^ 2) ^ 3) =
     psum_eq, mul_assoc, PowerSeries.inv_mul_cancel D hD, mul_one]
   unfold N; ring
 
-theorem a299273 : type_of% @OMA.S_oeis_a299273.main := by
+theorem OMA.solution : type_of% @OMA.S_oeis_a299273.main := by
   refine ⟨gf, fun n hn => ?_⟩
   have h := congrArg (coeff n) gf
   rw [show mk a * ((1 - X) ^ 4 * (1 + X + X ^ 2) ^ 3) =
@@ -44,7 +43,3 @@ theorem a299273 : type_of% @OMA.S_oeis_a299273.main := by
     coeff_one, h1, h2, h3, if_true, if_false, Nat.reduceSub, mul_zero, sub_zero, add_zero,
     show m + 10 ≠ 0 by omega] at h ⊢
   linear_combination h
-
-end OMA.A299273proof
-
-theorem OMA.solution : type_of% @OMA.S_oeis_a299273.main := OMA.A299273proof.a299273

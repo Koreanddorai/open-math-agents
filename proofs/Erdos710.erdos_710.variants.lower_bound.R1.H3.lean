@@ -8,13 +8,12 @@ in (m, m + (f n + 2n)/k). -/
 
 open Finset Filter Real Erdos710
 
-namespace OMA.P2b710H3
 
 theorem f_mem (n : ℕ) : Erdos711.HasDivisibleDistinctTuple n n (f n) :=
   Nat.sInf_mem (s := Erdos711.HasDivisibleDistinctTuple n n)
     ⟨n ^ 2 + 1, hasDivisibleDistinctTuple_sq n⟩
 
-theorem solH3 : OMA.R_Erdos710_erdos_710_variants_lower_bound_R1.H3 := by
+theorem OMA.solution : OMA.R_Erdos710_erdos_710_variants_lower_bound_R1.H3 := by
   unfold OMA.R_Erdos710_erdos_710_variants_lower_bound_R1.H3
   intro n m k hm hk hkm
   obtain ⟨a, ha_inj, ha⟩ := f_mem n
@@ -66,7 +65,3 @@ theorem solH3 : OMA.R_Erdos710_erdos_710_variants_lower_bound_R1.H3 := by
   have hfm : f m ≤ L := f_le htuple
   calc k * f m ≤ k * L := Nat.mul_le_mul_left k hfm
     _ ≤ f n + 2 * n := Nat.mul_div_le (f n + 2 * n) k
-
-end OMA.P2b710H3
-
-theorem OMA.solution : OMA.R_Erdos710_erdos_710_variants_lower_bound_R1.H3 := OMA.P2b710H3.solH3

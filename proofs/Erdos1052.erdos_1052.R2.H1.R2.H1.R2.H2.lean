@@ -13,11 +13,10 @@ import Mathlib
 Credit: @DPS0340
 -/
 
-namespace ProofR2H1R2H1R2H2
 
 open OMA.R_Erdos1052_erdos_1052_R2
 
-theorem h2 : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H1_R2.H2 := by
+theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H1_R2.H2 := by
   intro n _
   dsimp only
   set S := n.primeFactors.filter (fun p => p ≠ 2 ∧ n.factorization p = 1)
@@ -54,8 +53,3 @@ theorem h2 : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H1_R2.H2 := by
     have hsub := support_bound hu0 hsprops hbal
     exact fun p hp => (Finset.mem_Icc.mp (hsub hp)).2
   exact ⟨hrad, hq2, hSbd⟩
-
-end ProofR2H1R2H1R2H2
-
-theorem OMA.solution : OMA.R_Erdos1052_erdos_1052_R2_H1_R2_H1_R2.H2 :=
-  ProofR2H1R2H1R2H2.h2

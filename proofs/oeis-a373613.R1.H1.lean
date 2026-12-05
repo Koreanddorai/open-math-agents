@@ -2,7 +2,6 @@ import OMAReductions.R_oeis_a373613_R1
 -- Step oeis-a373613.R1.H1: hypothesis H1 of reduction oeis-a373613.R1
 -- Credit: @ehsanmok
 
-namespace A373613H1
 
 open OMA.S_oeis_a373613
 
@@ -53,7 +52,7 @@ def tbl : Bool :=
 
 theorem tbl_true : tbl = true := by decide +kernel
 
-theorem h1_proof : OMA.R_oeis_a373613_R1.H1 := by
+theorem OMA.solution : OMA.R_oeis_a373613_R1.H1 := by
   show 0 < 13613213 ∧ ¬ ∃ p k : ℕ, IsPractical p ∧ 13613213 = p + k * (4 * k - 3)
   refine ⟨by norm_num, ?_⟩
   rintro ⟨p, k, hp, hn⟩
@@ -69,7 +68,3 @@ theorem h1_proof : OMA.R_oeis_a373613_R1.H1 := by
   have hk' := ht k (List.mem_range.2 hk)
   obtain ⟨m, hm, hsm⟩ := srch_sound _ 5000 1 0 hk' (by simp)
   exact np _ m hm hsm (hpe ▸ hp)
-
-end A373613H1
-
-theorem OMA.solution : OMA.R_oeis_a373613_R1.H1 := A373613H1.h1_proof
